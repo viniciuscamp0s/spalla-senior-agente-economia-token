@@ -128,6 +128,26 @@ quanto cada execução deveria custar e um teto por lote; meça em duas datas (a
 processado e a semana de regime). Se a média passar do teto depois do acúmulo, ou se várias semanas seguidas não
 produzirem nada útil, os limites dela caem (menos itens por rodada) e isso vai para o relatório.
 
+**Mudança que mira qualidade, não token** (um passo de revisão numa skill, um roteiro de conferência) se mede pelo
+retrabalho: a métrica é quantas rodadas de ajuste cada entrega pediu depois da primeira versão, contra as entregas do
+mês anterior. "Medir em" vira "na data X **ou** depois de N entregas com o passo, o que vier por último", porque uma
+semana pode não ter entrega nenhuma. Se as rodadas não caírem, ou se o passo nunca achou defeito real antes da entrega
+em N usos seguidos, ele sai. Se o passo gasta IA (um subagente juiz, por exemplo), anote também os tokens dele por
+rodada.
+
+**Mudança de custo zero** (script sem IA, trava de commit, conferência automática) também se registra, porque o peso
+dela não é token, é ruído: a métrica é achado verdadeiro contra alarme falso. Ela sai se em N usos só deu alarme falso.
+E se barrar trabalho legítimo uma vez, a regra do script se corrige no mesmo dia, nunca se contorna.
+
+**Prova antes de registrar.** Toda mudança roda uma vez num caso real antes de entrar no registro, e o resultado vai
+junto ("acusou o defeito plantado no teste e ficou calada em 5 casos reais"). Quando a prova não dá para fazer ainda
+(depende de um acesso que falta), o registro diz "prova pendente" e o porquê.
+
+**Meça o desperdício antes de construir a peça.** Antes de criar qualquer coisa para cortar um gasto, meça o tamanho
+dele nas transcrições. Se for pequeno (por exemplo, abaixo de 1% do uso daquele tipo de ferramenta na semana), a peça
+não se constrói: registre como **medido e descartado**, com o número e o gatilho para reabrir ("reabrir se o
+diagnóstico semanal mostrar esse gasto acima de 1% da cota"). Assim a mesma ideia não volta a ser analisada do zero.
+
 O `claude-economia-de-cota` ainda não calcula essas métricas sozinho: até elas virarem ação do catálogo, a conferência
 é pela leitura das transcrições na data marcada. Guarde o registro ao lado do estado do diagnóstico (por exemplo, numa
 seção "Ações registradas para medir" do seu contrato de eficiência), para que a conferência semanal o encontre.

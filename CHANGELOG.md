@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-01
+
+- README, seção "Mudança que você faz à mão também se mede", quatro regras novas:
+  - mudança que mira qualidade se mede pelas rodadas de retrabalho por entrega, numa data ou depois de N entregas (o que
+    vier por último), e sai se o retrabalho não cair ou se o passo nunca achou defeito real em N usos;
+  - mudança de custo zero (script, trava) se mede por achado verdadeiro contra alarme falso; falso positivo que barra
+    trabalho legítimo se corrige no script no mesmo dia;
+  - toda mudança roda uma vez num caso real antes de entrar no registro, com o resultado anotado (ou "prova pendente" e
+    o porquê);
+  - antes de construir uma peça para cortar um gasto, mede-se o gasto; se for pequeno, a peça fica registrada como
+    "medido e descartado", com o número e o gatilho de reabertura.
+
 ## 2026-11-26
 
 - README: nova seção "Mudança que você faz à mão também se mede". Toda mudança fora do catálogo de ações (regra no
