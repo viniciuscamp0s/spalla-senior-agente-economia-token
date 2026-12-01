@@ -106,6 +106,32 @@ cache do `npx` for limpo. Variável que você já tinha definido não é sobresc
 cópia do arquivo (`settings.local.json.antes-economia-de-cota`). Todo gancho falha aberto: se der qualquer erro, o
 Claude Code segue como se ele não existisse.
 
+## Mudança que você faz à mão também se mede
+
+As ações acima se medem e se desfazem sozinhas. Mas boa parte da economia vem de mudanças que nenhum catálogo cobre:
+uma regra nova no `CLAUDE.md` ("sem texto entre chamadas de ferramenta"), uma skill que só carrega numa fase do
+trabalho, um job agendado que usa IA. **Sem medida, elas viram peso permanente:** ninguém sabe se economizaram, e
+ninguém tira. Por isso toda mudança desse tipo nasce registrada, com quatro campos, antes de ser aplicada:
+
+| Campo | O que escrever | Exemplo neutro |
+|---|---|---|
+| **Base** | a semana anterior à mudança, que serve de comparação | semana de 18 a 24/11 |
+| **Métrica** | o número que tem de cair, e de onde ele sai | tokens de saída por resposta (campo `usage` das transcrições); tokens que o resultado de subagente devolve ao contexto principal |
+| **Medir em** | a data da conferência (uma semana inteira depois, no mínimo) | 02/12 |
+| **Regra de saída** | o corte abaixo do qual a mudança sai, **e a trava de qualidade** | economia abaixo de 5% (ou 3%, se a mudança é só uma frase), **ou qualquer entrega que voltou incompleta ou com escopo cortado por causa dela**: sai, e a saída fica registrada |
+
+A trava de qualidade vale mesmo quando a economia passou do corte: uma regra que economiza tokens deixando a resposta
+final incompleta, ou cortando o que foi pedido, sai do mesmo jeito. Economia nunca baixa a régua da entrega.
+
+**Peça que roda sozinha e gasta IA** (um job noturno, uma triagem agendada) se mede contra a própria estimativa: anote
+quanto cada execução deveria custar e um teto por lote; meça em duas datas (a semana em que o acúmulo inicial é
+processado e a semana de regime). Se a média passar do teto depois do acúmulo, ou se várias semanas seguidas não
+produzirem nada útil, os limites dela caem (menos itens por rodada) e isso vai para o relatório.
+
+O `claude-economia-de-cota` ainda não calcula essas métricas sozinho: até elas virarem ação do catálogo, a conferência
+é pela leitura das transcrições na data marcada. Guarde o registro ao lado do estado do diagnóstico (por exemplo, numa
+seção "Ações registradas para medir" do seu contrato de eficiência), para que a conferência semanal o encontre.
+
 ## Exemplo de relatório
 
 > **EXEMPLO COM NÚMEROS FICTÍCIOS.** Gerado por `npm run exemplo` a partir de sessões inventadas. O relatório completo
