@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-03
+
+- README, seção "Mudança que você faz à mão também se mede":
+  - conferência automática sai por dois lados: nada do que acusou virou ajuste ou decisão, ou acusou uma entrega
+    aprovada sem a mudança; alarme falso em situação planejada ajusta o limiar no mesmo dia;
+  - serviço que fica ligado se mede por alerta antecipado, alarmes falsos por semana e teto de recurso, com o jeito de
+    desligar anotado e o aviso de segurança do projeto lido antes de seguir;
+  - a regra de saída lista a peça e todas as linhas que apontam para ela;
+  - mudança com prova pendente anota a fonte provisória e é decidida no primeiro caso real.
+
 ## 2026-12-01
 
 - README, seção "Mudança que você faz à mão também se mede", quatro regras novas:

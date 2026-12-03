@@ -139,9 +139,28 @@ rodada.
 dela não é token, é ruído: a métrica é achado verdadeiro contra alarme falso. Ela sai se em N usos só deu alarme falso.
 E se barrar trabalho legítimo uma vez, a regra do script se corrige no mesmo dia, nunca se contorna.
 
+**Conferência automática sai por dois lados.** Não basta não errar: ela sai se em N usos **nada do que acusou virou
+ajuste** (ou nenhum achado mudou uma decisão, no caso de uma pré-checagem ou triagem), **ou** se acusou, fora da
+tolerância, uma entrega que foi aprovada sem aquela mudança. Quando o alarme falso vem de uma situação planejada (um
+efeito proposital que o detector lê como defeito), ajusta-se o limiar no mesmo dia. Exemplo neutro: um script que
+compara o ritmo de um vídeo com o da referência e acusa diferença acima de 20%; ele se mede por quantas vezes essa
+acusação virou correção antes da entrega e por quantas vezes a pessoa pediu "está lento" ou "está corrido".
+
+**Serviço que fica ligado** (um monitor, um vigia de rotinas) se mede por três números: alertas que chegaram **antes**
+do aviso que você já tinha sobre a mesma falha, alarmes falsos por semana e o recurso que ele ocupa (memória, por
+exemplo, com um teto escrito). Ele sai se até a data nenhum alerta se antecipou, se os alarmes falsos passarem do teto
+mesmo depois de ajustado ou se estourar o recurso. Anote também como desligar. E aviso de segurança novo do projeto se
+lê, e a versão se atualiza, antes de seguir usando.
+
+**A regra de saída diz o que apagar.** Escreva no registro a peça e **todas as linhas que apontam para ela** (a skill,
+o prompt, o `CLAUDE.md`, o agendamento). Peça removida com o ponteiro vivo continua gastando contexto e manda a IA
+procurar o que não existe. O que custa zero e vale sozinho pode ficar, e o registro diz qual parte é essa.
+
 **Prova antes de registrar.** Toda mudança roda uma vez num caso real antes de entrar no registro, e o resultado vai
 junto ("acusou o defeito plantado no teste e ficou calada em 5 casos reais"). Quando a prova não dá para fazer ainda
-(depende de um acesso que falta), o registro diz "prova pendente" e o porquê.
+(depende de um acesso que falta), o registro diz "prova pendente" e o porquê, qual é a fonte provisória (o número tirado
+à mão de uma tela, por exemplo) e que o **primeiro caso real** decide: se o resultado sair pior que o de antes, a mudança
+sai e volta para análise.
 
 **Meça o desperdício antes de construir a peça.** Antes de criar qualquer coisa para cortar um gasto, meça o tamanho
 dele nas transcrições. Se for pequeno (por exemplo, abaixo de 1% do uso daquele tipo de ferramenta na semana), a peça
