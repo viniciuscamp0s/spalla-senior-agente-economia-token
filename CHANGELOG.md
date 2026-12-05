@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05
+
+- README, seção "Mudança que você faz à mão também se mede": nova regra da conferência de ponteiros mortos nos arquivos
+  de regra (o que conferir, aviso sem bloqueio, onde dá alarme falso, medida e regra de saída).
+
 ## 2026-12-03
 
 - README, seção "Mudança que você faz à mão também se mede":

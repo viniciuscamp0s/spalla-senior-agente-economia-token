@@ -156,6 +156,19 @@ lê, e a versão se atualiza, antes de seguir usando.
 o prompt, o `CLAUDE.md`, o agendamento). Peça removida com o ponteiro vivo continua gastando contexto e manda a IA
 procurar o que não existe. O que custa zero e vale sozinho pode ficar, e o registro diz qual parte é essa.
 
+**Ponteiro morto se confere por script.** Arquivo de regra envelhece: um documento muda de lugar e o `CLAUDE.md`
+continua mandando a IA consultá-lo. Uma conferência sem IA resolve: todo caminho entre crases, todo link e todo
+`@include` de `CLAUDE.md`, `AGENTS.md`, `SKILL.md` e dos seus arquivos de regra tem de existir.
+
+- **Avisa, não bloqueia:** roda no `pre-commit`, só para o arquivo de regra que está entrando no commit.
+- **Olhe tudo:** o validador de skills confere todo `SKILL.md`, não só os da raiz, e caminho com espaço também conta
+  (teste isso antes de adotar uma ferramenta pronta).
+- **Espere alarme falso** em caminho de outro repositório e em arquivo que só existe numa máquina. Num workspace real
+  (142 arquivos, meio segundo, 36 acusados), cerca de 19 eram ponteiros mortos de verdade.
+- **Medida e saída:** conte os ponteiros corrigidos a partir do aviso contra os alarmes que alguém teve de ignorar. Se
+  em dois meses nenhum aviso virou correção, ou se mais da metade foi falsa, apague o script, o teste e as linhas do
+  `pre-commit`.
+
 **Prova antes de registrar.** Toda mudança roda uma vez num caso real antes de entrar no registro, e o resultado vai
 junto ("acusou o defeito plantado no teste e ficou calada em 5 casos reais"). Quando a prova não dá para fazer ainda
 (depende de um acesso que falta), o registro diz "prova pendente" e o porquê, qual é a fonte provisória (o número tirado
