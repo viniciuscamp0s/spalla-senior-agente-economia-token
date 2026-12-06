@@ -169,6 +169,23 @@ continua mandando a IA consultá-lo. Uma conferência sem IA resolve: todo camin
   em dois meses nenhum aviso virou correção, ou se mais da metade foi falsa, apague o script, o teste e as linhas do
   `pre-commit`.
 
+**Aviso que não reprova também se mede, e a prova é um controle positivo.** Uma conferência pode só avisar, sem entrar
+no código de saída e sem barrar a entrega (por exemplo: altura de tela fixa em `100vh` e imagem sem medida, que pula a
+página quando carrega). Mesmo assim ela entra no registro, com a mesma regra de saída: **aviso que virou correção antes de
+publicar** contra aviso que acusou algo que não existia. A prova antes de adotar tem dois lados: um caso plantado que o
+aviso tem de acusar (controle positivo: o defeito escrito de propósito apareceu, e o mesmo elemento já corrigido não) e
+algumas páginas reais em que ele tem de ficar calado. Regra de saída: sai, com as linhas que apontam para ele, se em 5
+páginas conferidas nenhum aviso virou correção, ou se acusou algo que não pulava.
+
+**Medição sem grupo de controle é inconclusiva, e a peça fica.** Quando chega a data de medir e não existe a semana de
+comparação (o histórico da ferramenta começa depois da base, ou a máquina nunca teve registro), não se inventa
+comparação: registre os números só como registro, escreva que a comparação não vale porque são tarefas de outro tipo, e
+**troque a métrica por uma que a base ainda tenha**. Exemplo neutro: tokens de saída por resposta pedem transcrição; se a
+transcrição do período anterior não existe, meça linhas adicionadas por tarefa pelo `git diff --stat` dos commits, que
+estão no repositório mesmo sem transcrição. Marque a nova data, mantenha a mesma regra de saída (economia abaixo do
+piso, ou entrega que voltou com escopo cortado por causa da peça) e registre a decisão "inconclusiva, a peça fica" no
+relatório semanal. Peça sem prova de que funciona nem de que atrapalha continua valendo só até a nova data.
+
 **Prova antes de registrar.** Toda mudança roda uma vez num caso real antes de entrar no registro, e o resultado vai
 junto ("acusou o defeito plantado no teste e ficou calada em 5 casos reais"). Quando a prova não dá para fazer ainda
 (depende de um acesso que falta), o registro diz "prova pendente" e o porquê, qual é a fonte provisória (o número tirado

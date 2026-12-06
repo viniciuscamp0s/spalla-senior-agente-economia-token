@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-06
+
+- README, seção "Mudança que você faz à mão também se mede":
+  - aviso que não reprova a página também se mede, com controle positivo (defeito plantado que ele acusa, caso real em
+    que fica calado) e regra de saída em 5 páginas;
+  - medição sem grupo de controle é inconclusiva: a peça fica, a métrica troca por uma que a base ainda tenha (linhas
+    por tarefa no git) e a nova data é marcada.
+
 ## 2026-12-05
 
 - README, seção "Mudança que você faz à mão também se mede": nova regra da conferência de ponteiros mortos nos arquivos
