@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07
+
+- README, seção "Mudança que você faz à mão também se mede": exceção à saída por dois lados. Trava sem IA contra a falha
+  mais cara fica mesmo calada e só sai por alarme falso; prova com defeito plantado que a checagem antiga deixava passar
+  (arquivo de vídeo cortado, com a duração cheia no cabeçalho).
+
 ## 2026-12-06
 
 - README, seção "Mudança que você faz à mão também se mede":

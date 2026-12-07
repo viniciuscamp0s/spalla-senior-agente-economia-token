@@ -146,6 +146,15 @@ efeito proposital que o detector lê como defeito), ajusta-se o limiar no mesmo 
 compara o ritmo de um vídeo com o da referência e acusa diferença acima de 20%; ele se mede por quantas vezes essa
 acusação virou correção antes da entrega e por quantas vezes a pessoa pediu "está lento" ou "está corrido".
 
+**Exceção: a trava contra a falha mais cara pode ficar calada.** Quando a conferência não usa IA, leva segundos e cobre o
+pior erro possível (um arquivo quebrado nas mãos de quem recebe), silêncio não é motivo de saída: ela só sai se der
+alarme falso. A prova é um defeito plantado que a checagem antiga deixa passar. Exemplo real: um vídeo cortado a 60%
+passou na conferência de especificações, que lê o cabeçalho e mostrava a duração cheia; só decodificar o arquivo inteiro
+(o `ffmpeg` faz isso sem gerar saída) acusou, e os arquivos bons saíram limpos. A métrica continua anotada, com os dois
+lados: arquivo barrado antes de chegar a alguém, e arquivo que passou e mesmo assim chegou travado ou mudo. A data de
+medir pode ser "daqui a três meses ou depois de 10 entregas conferidas", e a saída é: em 10 entregas, deu alarme em
+arquivo que tocava inteiro e em sincronia.
+
 **Serviço que fica ligado** (um monitor, um vigia de rotinas) se mede por três números: alertas que chegaram **antes**
 do aviso que você já tinha sobre a mesma falha, alarmes falsos por semana e o recurso que ele ocupa (memória, por
 exemplo, com um teto escrito). Ele sai se até a data nenhum alerta se antecipou, se os alarmes falsos passarem do teto
