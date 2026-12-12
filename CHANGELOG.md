@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-12
+
+- README, seção "Mudança que você faz à mão também se mede":
+  - aviso que olha o que a página carrega sai também se mais da metade dos avisos foi ruído (rastreador, extensão), com
+    página de controle e caso real como prova;
+  - peça de uso raro: custo fixo (descrição da skill em toda sessão) anotado à parte, saída por "nunca usada até a
+    data" e por "usada e sem efeito", e ganho esperado declarado quando não há caso real;
+  - sinal a favor entra na contagem da regra de saída; ferramenta de pré-varredura com versão nova se atualiza e passa
+    nos próprios arquivos; cópia de terceiro fixada fora do repositório registra tamanho, licença e versão.
+
 ## 2026-12-07
 
 - README, seção "Mudança que você faz à mão também se mede": exceção à saída por dois lados. Trava sem IA contra a falha

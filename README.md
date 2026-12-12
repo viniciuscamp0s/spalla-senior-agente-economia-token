@@ -184,7 +184,32 @@ página quando carrega). Mesmo assim ela entra no registro, com a mesma regra de
 publicar** contra aviso que acusou algo que não existia. A prova antes de adotar tem dois lados: um caso plantado que o
 aviso tem de acusar (controle positivo: o defeito escrito de propósito apareceu, e o mesmo elemento já corrigido não) e
 algumas páginas reais em que ele tem de ficar calado. Regra de saída: sai, com as linhas que apontam para ele, se em 5
-páginas conferidas nenhum aviso virou correção, ou se acusou algo que não pulava.
+páginas conferidas nenhum aviso virou correção, ou se acusou algo que não pulava. Aviso que olha o que a página carrega
+(recurso que não abriu, erro de script, campo de formulário com fonte pequena demais) tem uma saída a mais: **se mais da
+metade dos avisos do período foram ruído** (rastreador de terceiro, extensão do navegador, algo que só existe no teste),
+ele sai. A prova é a mesma: uma página de controle com os defeitos escritos de propósito (todos acusados, inclusive o que
+só aparece no celular) e uma página real em que o aviso mostra um defeito verdadeiro, como um ícone que dá 404.
+
+**Peça de uso raro se mede por uso, e o custo fixo se anota à parte.** Uma skill carregada só quando o pedido aparece
+(um tipo de vídeo, uma auditoria, um passo de depuração) pode passar meses sem ser chamada. Três regras:
+
+- **Anote o custo fixo separado do custo de uso.** A descrição de toda skill instalada entra no contexto de **toda**
+  sessão (cerca de 70 tokens a de uma skill curta); o corpo só entra quando ela carrega. O registro diz os dois números.
+  Peça que nem é skill (um script lido só quando o trabalho pede) tem custo fixo zero e diz isso.
+- **Duas saídas por uso.** Ela sai se **nunca foi usada** até a data (o fixo era peso sem retorno), ou se foi usada e a
+  métrica de qualidade não mexeu (por exemplo, em 5 sessões nenhuma fez a coisa que a skill existe para fazer). Se foi
+  usada e funcionou, fica. Peça cuja data depende de um pedido que pode não vir ("o primeiro vídeo de tal tipo") marca
+  uma data limite: sem pedido até ela, sai, e a pasta e a linha do índice saem juntas.
+- **Sem caso real na hora, declare o ganho esperado em vez de inventar prova.** "Passou na conferência de cabeçalho e não
+  há defeito vivo hoje; o ganho esperado é o passo X antes da hipótese, não a limpeza" é um registro honesto, e a métrica
+  mede esse passo nas sessões que carregaram a peça.
+
+**Conte o sinal a favor, e ferramenta de pré-varredura se atualiza e se roda em casa.** Quando uma conferência (a que
+olha a segurança de terceiro antes de você instalar) ganha versão nova, a versão fixada se troca no registro e ela passa
+**nos seus próprios arquivos**: a nova pode achar o que a anterior não via (numa rodada, uma credencial esquecida, um modo
+de teste sem trava e um instalador remoto). Isso entra no registro como 1 das N análises em que o achado mudou algo, que
+é justamente o que a regra de saída conta. Cópia de terceiro que você fixa fora do repositório (um acervo grande de
+sons, por exemplo) registra tamanho, licença e versão, e a saída apaga a pasta, a seção que a lê e a linha do ignore.
 
 **Medição sem grupo de controle é inconclusiva, e a peça fica.** Quando chega a data de medir e não existe a semana de
 comparação (o histórico da ferramenta começa depois da base, ou a máquina nunca teve registro), não se inventa
