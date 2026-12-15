@@ -220,6 +220,24 @@ estão no repositório mesmo sem transcrição. Marque a nova data, mantenha a m
 piso, ou entrega que voltou com escopo cortado por causa da peça) e registre a decisão "inconclusiva, a peça fica" no
 relatório semanal. Peça sem prova de que funciona nem de que atrapalha continua valendo só até a nova data.
 
+**Varredura que propõe corte se mede pelo que o plano aceitou.** Uma ferramenta sem IA que lista código sem uso, trechos
+duplicados e dependência sobrando entra como insumo do diagnóstico antes do plano de limpeza, e custa só o texto que a
+manda rodar. Três regras:
+
+- **Prova com os dois lados.** Rode num sistema real e confira o que ela apontou: o número de trechos e de linhas, e
+  **quantos arquivos ou dependências ela acusou por engano** (o certo é zero). Biblioteca de terceiro e arquivo gerado
+  são os erros típicos e se descartam à mão.
+- **Métrica pelo que virou corte.** Conte os itens do scan que entraram no plano aprovado e as linhas a menos medidas no
+  commit, contra os itens que o modelo descartou. Data: três meses depois, ou depois do primeiro diagnóstico que a usou.
+- **Saída.** Sai (apague o parágrafo que a chama e a linha no índice) se nenhum diagnóstico a usou até a data, ou se mais
+  da metade dos itens dela foi descartada.
+
+**Reescrita de módulo congela a contagem antes de mexer.** Antes de trocar um módulo, registre quantos testes e quantas
+checagens ele passa hoje e o tamanho do código. A versão nova só vale se não passar menos que isso: teste a menos ou
+checagem que deixou de passar barra a troca. Mede-se por quantas reescritas foram barradas por essa contagem e pelo ganho
+em tamanho de código; se em 3 reescritas ela não barrou nada e o registro do tamanho não mudou nenhuma decisão, o
+adendo sai. Sem reescrita no dia, o registro diz "prova pendente" e que a primeira reescrita decide.
+
 **Prova antes de registrar.** Toda mudança roda uma vez num caso real antes de entrar no registro, e o resultado vai
 junto ("acusou o defeito plantado no teste e ficou calada em 5 casos reais"). Quando a prova não dá para fazer ainda
 (depende de um acesso que falta), o registro diz "prova pendente" e o porquê, qual é a fonte provisória (o número tirado

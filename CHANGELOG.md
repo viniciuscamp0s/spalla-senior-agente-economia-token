@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-15
+
+- README, seção "Mudança que você faz à mão também se mede":
+  - varredura sem IA que propõe corte (código sem uso, duplicado, dependência sobrando) se prova com os dois lados
+    (trechos achados e arquivos acusados por engano, o certo é zero) e se mede pelos itens que viraram corte no plano
+    contra os descartados; sai se ninguém a usou até a data ou se mais da metade foi descartada;
+  - reescrita de módulo congela antes a contagem de testes, checagens e o tamanho do código: versão nova que passa menos
+    é barrada, e o adendo sai se em 3 reescritas não barrou nada.
+
 ## 2026-12-12
 
 - README, seção "Mudança que você faz à mão também se mede":
