@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16
+
+- README, seção "Mudança que você faz à mão também se mede": suíte de testes verde se confere com defeito plantado
+  (ferramenta sem IA troca um ponto do código por vez; sobrevivente vira correção de teste ou é descartado), com a prova
+  e a regra de saída.
+
 ## 2026-12-15
 
 - README, seção "Mudança que você faz à mão também se mede":

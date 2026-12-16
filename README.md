@@ -238,6 +238,18 @@ checagem que deixou de passar barra a troca. Mede-se por quantas reescritas fora
 em tamanho de código; se em 3 reescritas ela não barrou nada e o registro do tamanho não mudou nenhuma decisão, o
 adendo sai. Sem reescrita no dia, o registro diz "prova pendente" e que a primeira reescrita decide.
 
+**Suíte de testes verde se confere com defeito plantado.** Teste passando não prova que o teste pega erro. Uma ferramenta
+sem IA troca de propósito um ponto do código por vez (um `>` por `>=`, um `e` por `ou`, um retorno invertido), roda a
+suíte e desfaz; o defeito com que a suíte continua verde **sobreviveu**. Custa zero de IA e cerca de 25 segundos de
+processador para 30 defeitos numa suíte rápida. Entra no passo de revisão do código, antes de aceitar a entrega.
+
+- **Cada sobrevivente tem destino:** vira correção no teste, ou é descartado porque a troca não muda comportamento.
+- **Prova:** num caso real, a suíte verde de um conjunto de regras deixou passar 8 de 30 defeitos plantados, e dois
+  viraram teste no mesmo dia.
+- **Medida e saída:** sobreviventes que viraram correção de teste contra os descartados, conferidos três meses depois.
+  Sai (a ferramenta e todas as linhas que mandam rodá-la) se nenhuma rodada a usou, ou se em 10 rodadas mais de 3/4 dos
+  sobreviventes foram descartados.
+
 **Prova antes de registrar.** Toda mudança roda uma vez num caso real antes de entrar no registro, e o resultado vai
 junto ("acusou o defeito plantado no teste e ficou calada em 5 casos reais"). Quando a prova não dá para fazer ainda
 (depende de um acesso que falta), o registro diz "prova pendente" e o porquê, qual é a fonte provisória (o número tirado
