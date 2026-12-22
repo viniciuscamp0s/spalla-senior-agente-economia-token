@@ -190,6 +190,15 @@ metade dos avisos do período foram ruído** (rastreador de terceiro, extensão 
 ele sai. A prova é a mesma: uma página de controle com os defeitos escritos de propósito (todos acusados, inclusive o que
 só aparece no celular) e uma página real em que o aviso mostra um defeito verdadeiro, como um ícone que dá 404.
 
+**Meça o efeito, não só a causa provável, e faça o aviso apontar o culpado.** Procurar no código o que costuma fazer a
+página pular (imagem sem medida, altura em `100vh`) deixa passar o que pula por outro motivo, como uma faixa que entra
+depois do texto. Meça o salto acontecendo: some o deslocamento de layout (CLS) durante a carga, com o
+`PerformanceObserver` do próprio navegador, avise acima de 0,1 e diga qual elemento mais se moveu, para ninguém gastar
+uma sessão procurando. Não tem custo fixo por sessão. O controle positivo é uma página com um bloco alto injetado
+depois da carga: o aviso tem de acusar, na largura de celular e na de computador, e ficar calado em página real que não
+pula. Regra de saída: sai a medição, a chamada dela e o aviso se em 5 páginas conferidas nenhum aviso virou correção, ou
+se mais da metade foi alarme sem deslocamento visível.
+
 **Peça de uso raro se mede por uso, e o custo fixo se anota à parte.** Uma skill carregada só quando o pedido aparece
 (um tipo de vídeo, uma auditoria, um passo de depuração) pode passar meses sem ser chamada. Três regras:
 

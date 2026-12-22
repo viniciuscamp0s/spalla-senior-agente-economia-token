@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22
+
+- README, seção "Mudança que você faz à mão também se mede": aviso de página que pula mede o deslocamento de layout
+  durante a carga (efeito, não a causa provável), aponta o elemento culpado, tem controle positivo e regra de saída.
+
 ## 2026-12-16
 
 - README, seção "Mudança que você faz à mão também se mede": suíte de testes verde se confere com defeito plantado
