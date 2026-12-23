@@ -259,6 +259,18 @@ processador para 30 defeitos numa suíte rápida. Entra no passo de revisão do 
   Sai (a ferramenta e todas as linhas que mandam rodá-la) se nenhuma rodada a usou, ou se em 10 rodadas mais de 3/4 dos
   sobreviventes foram descartados.
 
+**Aprovação presa à peça.** Quando um agente publica ou envia algo depois do seu "aprovado", o sim vale para o que
+estava na tela naquele momento, e o arquivo pode mudar até a hora do envio. No clique, grave o sha256 do que foi
+mostrado; o envio agendado leva essa aprovação junto e **recusa a peça que mudou depois**, que volta para você ver.
+Custa zero de IA e nada fixo por sessão.
+
+- **Prova:** testes da tela de aprovação e do envio, mais um ensaio completo com a aprovação numa máquina e o envio em
+  outra.
+- **Medida:** envios que saíram com a aprovação amarrada, peças trocadas que foram barradas e barradas à toa (mudança
+  que você não precisava rever).
+- **Saída, três meses depois:** sai (a trava e o registro das peças aprovadas) se nenhum envio a usou, ou se barrou à toa
+  mais vezes do que com razão.
+
 **Prova antes de registrar.** Toda mudança roda uma vez num caso real antes de entrar no registro, e o resultado vai
 junto ("acusou o defeito plantado no teste e ficou calada em 5 casos reais"). Quando a prova não dá para fazer ainda
 (depende de um acesso que falta), o registro diz "prova pendente" e o porquê, qual é a fonte provisória (o número tirado

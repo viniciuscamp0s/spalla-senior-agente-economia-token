@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23
+
+- README, seção "Mudança que você faz à mão também se mede": aprovação presa à peça. O aprovado grava o sha256 do que
+  estava na tela e o envio agendado recusa a peça que mudou depois, com a prova, a medida e a regra de saída.
+
 ## 2026-12-22
 
 - README, seção "Mudança que você faz à mão também se mede": aviso de página que pula mede o deslocamento de layout
