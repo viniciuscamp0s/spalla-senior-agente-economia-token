@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24
+
+- README, seção "Mudança que você faz à mão também se mede": o "não" de um detector se confere na fonte onde a coisa
+  pode estar escondida (carga indireta) antes de virar decisão, com a prova, a medida e a regra de saída.
+
 ## 2026-12-23
 
 - README, seção "Mudança que você faz à mão também se mede": aprovação presa à peça. O aprovado grava o sha256 do que

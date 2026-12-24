@@ -271,6 +271,18 @@ Custa zero de IA e nada fixo por sessão.
 - **Saída, três meses depois:** sai (a trava e o registro das peças aprovadas) se nenhum envio a usou, ou se barrou à toa
   mais vezes do que com razão.
 
+**O "não" de um detector se confere onde a coisa pode estar escondida.** Uma varredura que responde "este site não usa
+tal marcação" lendo só a página erra quando a marcação é carregada por outro arquivo, um gerenciador ou uma configuração
+que a página chama. Antes de usar o "não" numa decisão, a ferramenta lê também essa segunda fonte, quando ela é pública,
+e só então responde. Custa zero de IA e nada fixo por sessão. O mesmo vale para "esta dependência não é usada" ou "esta
+opção não está ligada".
+
+- **Prova:** em 180 sites já coletados, ler a segunda fonte fez uma marcação passar de 7 para 15 achados e outra de 10
+  para 13. A peça entrou com 8 testes, e os 6 defeitos plantados foram todos pegos.
+- **Medida:** achados que só apareceram pela segunda fonte e mudaram uma conclusão, e achados desmentidos na conferência.
+- **Saída, três meses depois ou após 5 relatórios, o que vier por último:** sai (a ferramenta, o teste e a chamada dela) se não mudou
+  nenhuma conclusão, ou se 2 achados foram desmentidos.
+
 **Prova antes de registrar.** Toda mudança roda uma vez num caso real antes de entrar no registro, e o resultado vai
 junto ("acusou o defeito plantado no teste e ficou calada em 5 casos reais"). Quando a prova não dá para fazer ainda
 (depende de um acesso que falta), o registro diz "prova pendente" e o porquê, qual é a fonte provisória (o número tirado
