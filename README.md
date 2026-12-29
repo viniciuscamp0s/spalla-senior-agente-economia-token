@@ -283,6 +283,26 @@ opção não está ligada".
 - **Saída, três meses depois ou após 5 relatórios, o que vier por último:** sai (a ferramenta, o teste e a chamada dela) se não mudou
   nenhuma conclusão, ou se 2 achados foram desmentidos.
 
+**Aviso novo em gancho custa contexto a cada disparo.** Um gancho que confere cada edição de arquivo devolve texto para a
+conversa toda vez que acha algo. Ensiná-lo a achar mais um defeito (por exemplo, texto com contraste baixo numa página)
+não custa chamada de IA, mas aumenta o que volta: no nosso caso, de cerca de 0,3 KB para até 2,8 KB (uns 700 tokens) por
+edição com defeito. Registre esse tamanho junto da mudança, e pese o aviso e a biblioteca que o sustenta em cortes
+separados: o aviso pode valer e o leitor pesado que veio com ele, não.
+
+- **Prova:** 10 testes, e nenhum alarme falso em 3 páginas e 17 textos reais.
+- **Medida:** defeito corrigido antes de publicar, alarme falso, e quantos achados do gancho viraram correção.
+- **Saída, três meses depois ou após 5 páginas, o que vier primeiro:** o aviso sai se 2 forem alarme falso ou nenhum
+  virar correção; as bibliotecas de leitura que ele instalou saem se menos de 1 em 5 achados do gancho virar correção.
+
+**Com poucos casos, é direção, não vencedor.** Quando um relatório compara duas opções por custo (2 resultados contra 1,
+por exemplo), a diferença ainda pode ser sorte. Deixe essa conta num script, sem IA e sem rede, que responde "ainda não
+prova" quando os números não sustentam o veredito, em vez de o modelo decidir de cabeça a cada relatório. Vale também
+para o antes e depois das suas próprias mudanças de economia.
+
+- **Prova:** 11 testes, os 11 defeitos plantados foram todos pegos, e um caso real de 2 contra 1 saiu "ainda não prova".
+- **Medida:** quantas vezes um "vencedor" virou "direção" num relatório.
+- **Saída, três meses depois:** sai (o script, o teste e a chamada dele) se ninguém usou.
+
 **Prova antes de registrar.** Toda mudança roda uma vez num caso real antes de entrar no registro, e o resultado vai
 junto ("acusou o defeito plantado no teste e ficou calada em 5 casos reais"). Quando a prova não dá para fazer ainda
 (depende de um acesso que falta), o registro diz "prova pendente" e o porquê, qual é a fonte provisória (o número tirado

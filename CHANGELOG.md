@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29
+
+- README, seção "Mudança que você faz à mão também se mede": aviso novo em gancho de edição registra quanto texto passa
+  a devolver ao contexto, com corte separado para o aviso e para a biblioteca que veio com ele.
+- Mesma seção: comparação de custo com poucos casos sai como direção, não como vencedor, calculada por script sem IA.
+
 ## 2026-12-24
 
 - README, seção "Mudança que você faz à mão também se mede": o "não" de um detector se confere na fonte onde a coisa
