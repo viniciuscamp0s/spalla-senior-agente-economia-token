@@ -303,6 +303,17 @@ para o antes e depois das suas próprias mudanças de economia.
 - **Medida:** quantas vezes um "vencedor" virou "direção" num relatório.
 - **Saída, três meses depois:** sai (o script, o teste e a chamada dele) se ninguém usou.
 
+**Receita nova em arquivo de referência também tem custo.** Texto que você acrescenta a um documento lido só sob demanda
+(uma receita a mais no guia de uma skill, um exemplo, uma seção) não pesa em toda sessão, mas pesa **em toda leitura
+daquele arquivo**, mesmo quando a tarefa não usa o trecho: no nosso caso, uma receita de animação (a peça que encaixa numa
+estrutura sem atravessá-la) somou cerca de 700 tokens. Não custa chamada de IA; anote esse número junto da mudança.
+
+- **Prova, dizendo o alcance dela:** um teste com os quadros lado a lado, o jeito antigo (a peça atravessa a estrutura num
+  dado instante) contra a receita (não atravessa). Se foi só desenho de teste, o registro diz que ainda não há caso real.
+- **Medida:** entregas que usaram a receita e correções que a pessoa ainda pediu sobre o defeito que ela deveria evitar.
+- **Saída, três meses depois ou após 3 entregas em que ela se aplicaria:** a seção sai se nenhuma a usou, ou se o
+  resultado dela foi reprovado.
+
 **Prova antes de registrar.** Toda mudança roda uma vez num caso real antes de entrar no registro, e o resultado vai
 junto ("acusou o defeito plantado no teste e ficou calada em 5 casos reais"). Quando a prova não dá para fazer ainda
 (depende de um acesso que falta), o registro diz "prova pendente" e o porquê, qual é a fonte provisória (o número tirado

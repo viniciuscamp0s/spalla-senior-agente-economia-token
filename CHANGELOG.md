@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30
+
+- README, seção "Mudança que você faz à mão também se mede": receita acrescentada a um arquivo de referência anota o custo
+  por leitura, diz o alcance da prova (teste ou caso real) e tem regra de saída por uso.
+
 ## 2026-12-29
 
 - README, seção "Mudança que você faz à mão também se mede": aviso novo em gancho de edição registra quanto texto passa
