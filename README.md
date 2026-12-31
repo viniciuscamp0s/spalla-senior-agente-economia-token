@@ -178,6 +178,25 @@ continua mandando a IA consultá-lo. Uma conferência sem IA resolve: todo camin
   em dois meses nenhum aviso virou correção, ou se mais da metade foi falsa, apague o script, o teste e as linhas do
   `pre-commit`.
 
+**Comando citado nas regras também apodrece.** A mesma conferência de ponteiros pode olhar os comandos: um `npm run nome`
+que um arquivo de regra manda rodar e que não existe mais no `package.json` faz a IA tentar, falhar e gastar turnos
+procurando. Sem IA, o aviso sai no commit, junto do de caminho morto.
+
+- **Prova:** num caso real, achou um comando citado em duas skills e ausente da branch principal do projeto (um defeito
+  já anotado à mão); o aviso o teria mostrado um mês antes.
+- **Medida:** comando morto corrigido contra alarme falso.
+- **Saída, três meses depois:** sai se não achou nenhum comando morto novo, ou se mais da metade dos avisos foi falsa.
+
+**Conferência que aproveita o que já rodou.** Antes de criar um passo de verificação, veja se algum passo do fluxo já
+produz o que ela precisa. Exemplo: a narração gerada por voz sintética já era ouvida de volta por uma transcrição; um
+aviso de **trecho engolido** (parte da fala que sumiu do áudio) usa essa mesma escuta, sem IA paga e sem ouvir duas
+vezes.
+
+- **Prova, com os dois lados:** 7 falas boas passaram sem alarme, e 14 de 14 cortes foram acusados.
+- **Medida:** avisos que fizeram gerar a fala de novo contra alarmes falsos.
+- **Saída, três meses depois ou após 20 vídeos narrados, o que vier primeiro:** sai se nenhum aviso foi real, ou se mais da metade
+  foi falsa.
+
 **Aviso que não reprova também se mede, e a prova é um controle positivo.** Uma conferência pode só avisar, sem entrar
 no código de saída e sem barrar a entrega (por exemplo: altura de tela fixa em `100vh` e imagem sem medida, que pula a
 página quando carrega). Mesmo assim ela entra no registro, com a mesma regra de saída: **aviso que virou correção antes de

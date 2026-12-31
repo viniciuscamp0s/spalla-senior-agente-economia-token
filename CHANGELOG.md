@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31
+
+- README, seção "Mudança que você faz à mão também se mede": a conferência de ponteiros mortos passa a olhar também comando
+  citado nas regras que não existe mais, e uma conferência nova aproveita o que o fluxo já produz (exemplo: trecho engolido
+  em narração), as duas com prova, medida e regra de saída.
+
 ## 2026-12-30
 
 - README, seção "Mudança que você faz à mão também se mede": receita acrescentada a um arquivo de referência anota o custo
