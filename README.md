@@ -224,6 +224,10 @@ se mais da metade foi alarme sem deslocamento visível.
 - **Anote o custo fixo separado do custo de uso.** A descrição de toda skill instalada entra no contexto de **toda**
   sessão (cerca de 70 tokens a de uma skill curta); o corpo só entra quando ela carrega. O registro diz os dois números.
   Peça que nem é skill (um script lido só quando o trabalho pede) tem custo fixo zero e diz isso.
+- **Ferramenta que gera um produto tem duas contas.** Anote o texto que ela soma a cada leitura da skill (no nosso caso,
+  um gerador de ilustração soma cerca de 60 tokens) e o custo de cada peça nova (cerca de 25 mil tokens). A métrica é
+  peça entregue de verdade; se em três meses não virou nenhuma, sai a pasta, a linha da skill **e a cópia instalada em
+  servidor**.
 - **Duas saídas por uso.** Ela sai se **nunca foi usada** até a data (o fixo era peso sem retorno), ou se foi usada e a
   métrica de qualidade não mexeu (por exemplo, em 5 sessões nenhuma fez a coisa que a skill existe para fazer). Se foi
   usada e funcionou, fica. Peça cuja data depende de um pedido que pode não vir ("o primeiro vídeo de tal tipo") marca
@@ -321,6 +325,46 @@ para o antes e depois das suas próprias mudanças de economia.
 - **Prova:** 11 testes, os 11 defeitos plantados foram todos pegos, e um caso real de 2 contra 1 saiu "ainda não prova".
 - **Medida:** quantas vezes um "vencedor" virou "direção" num relatório.
 - **Saída, três meses depois:** sai (o script, o teste e a chamada dele) se ninguém usou.
+
+**Antes do teste, calcule se ele consegue provar.** A mesma conta roda ao contrário, antes de gastar: quanto cada opção
+precisa consumir para a diferença que você espera virar prova. Para custo por resultado, com 95% de confiança e 80% de
+chance de detectar, o gasto de **cada** opção é `7,84 × C × (2 − d) ÷ ln(1 − d)²`, em que `C` é o custo atual por
+resultado e `d` é a redução esperada (0,30 para 30% mais barato). Com `C` = 40 e `d` = 0,30, dá cerca de 4.200 por opção.
+Se o orçamento não alcança, redesenhe o teste (uma diferença maior, menos opções) ou não o proponha; com o gasto fixo, a
+conta também responde qual é a menor diferença que ele consegue provar.
+
+- **Prova:** uma simulação confirmou de 70% a 90% de chance de provar com o gasto calculado; 16 testes, e um defeito
+  plantado na fórmula foi pego por 3 deles.
+- **Medida:** testes redesenhados ou não propostos por causa da conta.
+- **Saída, três meses depois:** sai se ninguém usou.
+
+**Nota de auditoria diz quanto foi conferido.** Uma nota única ("o projeto está em 82") esconde o que ninguém conseguiu
+olhar. Calcule ao lado a **cobertura**: o peso dos itens que tiveram resposta dividido pelo peso dos itens que se
+aplicam, com os mesmos pesos da nota.
+
+| Cobertura | O que se publica |
+|---|---|
+| 80% ou mais | a nota, com a cobertura ao lado |
+| 60% a 79% | a nota marcada como **provisória**, com a lista do que faltou ver |
+| menos de 60% | **sem nota**: só o que foi visto, o que falta e como obter |
+
+Falta de acesso nunca vira aprovado nem reprovado: o item sai da nota e conta contra a cobertura. O que não se aplica sai
+das duas. Item crítico sem prova abre a lista de prioridades, mesmo com cobertura alta.
+
+- **Medida:** auditorias que saíram "provisória" ou "sem nota".
+- **Saída, três meses depois:** sai se ninguém usou.
+
+**Trava que o diff tira se confere primeiro.** Um corte feito para economizar (código, texto, passo do fluxo) pode levar
+junto uma proteção. Na revisão, leia **antes as linhas removidas**: para cada trava que a mudança tira, afrouxa, move ou
+contorna (login, papel, dono do dado, validação de formato, limite, assinatura, escape, cabeçalho), o que ela garantia, e
+isso ainda vale em todo caminho até a operação? Mudou retorno, erro, valor padrão ou tipo: quem dependia do contrato
+antigo? Caminho novo para a mesma operação passa pelas travas da rota irmã? Um varredor sem IA marca a trava que sumiu do
+arquivo, mas **não vê limite aumentado nem condição invertida**: esses continuam na leitura.
+
+- **Prova:** 12 testes; em 130 commits reais o sinal acendeu em 3, e nos três a função inteira tinha saído junto, sem
+  falha.
+- **Medida:** trava tirada sem querer e recolocada, contra alarme falso.
+- **Saída, três meses depois:** sai se nenhum aviso foi real, ou se mais da metade foi falsa.
 
 **Receita nova em arquivo de referência também tem custo.** Texto que você acrescenta a um documento lido só sob demanda
 (uma receita a mais no guia de uma skill, um exemplo, uma seção) não pesa em toda sessão, mas pesa **em toda leitura

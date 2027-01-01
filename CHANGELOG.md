@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01
+
+- README, seção "Mudança que você faz à mão também se mede": quatro acréscimos. Conta, antes do teste, de quanto cada
+  opção precisa gastar para provar uma diferença (com a fórmula); nota de auditoria acompanhada da cobertura
+  (provisória ou sem nota); revisão que começa pelas travas que o diff removeu, com o limite do varredor; e ferramenta
+  que gera produto com os dois custos anotados (por leitura e por peça).
+
 ## 2026-12-31
 
 - README, seção "Mudança que você faz à mão também se mede": a conferência de ponteiros mortos passa a olhar também comando
